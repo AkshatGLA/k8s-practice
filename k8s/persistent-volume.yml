@@ -1,0 +1,23 @@
+kind: PersistentVolume
+apiVersion: v1
+
+metadata:
+  name: local-pv
+  labels:
+    app: local-pv-app
+  namespace: nginx
+
+spec:
+  capacity:
+    storage: 1Gi
+
+  accessModes:
+    - ReadWriteOnce
+
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: local-storage
+
+  hostPath:
+    path: /aks/local/data
+
+

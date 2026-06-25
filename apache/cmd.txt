@@ -1,0 +1,550 @@
+ 1  vim install-kind.sh
+    2  chmod -x install-kind.sh
+    3  ls
+    4  chmod -x install-kind.sh
+    5  ./install-kind.sh
+    6  sudo chmod -x install-kind.sh
+    7  ./install-kind.sh
+    8  sudo chmod 777 install-kind.sh
+    9  ./install-kind.sh
+   10  docker ps
+   11  sudo usermod -aG docker $USER && newgrp docker
+   12  docker ps
+   13  mkdir kind
+   14  cd kind/
+   15  vim kind-config.yml
+   16  kind create cluster --name aks-cluster --config kind-config.yml
+   17  kubectl cluster-info --context kind-aks-cluster
+   18  kubectl get nodes
+   19  systemctl enable --now docker
+   20  sudo systemctl enable --now docker
+   21  cd
+   22  mkdir k8s
+   23  cd k8s/
+   24  kubectl get ns
+   25  kubectl get namespace
+   26  kubectl get pods -n kube-system
+   27  kubectl get all -n kube-public
+   28  kubectl get leases -n kube-node-lease
+   29  kubectl get pods -n local-path-storage
+   30  kubectl create ns nginx
+   31  kubectl get namespace
+   32  kubectl run nginx --image:nginx
+   33  kubectl run nginx --image=nginx
+   34  kubectl delete pod nginc
+   35  kubectl delete pod nginx
+   36  kubectl run nginx --image=nginx -n nginx
+   37  kubectl get pod -n nginx
+   38  kubectl delete pod nginx -n nginx
+   39  kubectl delete ns nginx
+   40  mkdir nginx
+   41  cd nginx/
+   42  vim namespace.yml
+   43  kubectl apply -f namespace.yml
+   44  clear
+   45  vim pod.yml
+   46  kubectl -f pod.yml
+   47  kubectl apply -f pod.yml
+   48  vim pod.yml
+   49  kubectl apply -f pod.yml
+   50  vim pod.yml
+   51  kubectl apply -f pod.yml
+   52  kubectl exec -it pod/nginx-pod -n nginx -- bash
+   53  kubectl get pods -n nginx
+   54  kubectl describe pod/nginx-pod -n nginx
+   55  vim deployment.yml
+   56  rm deployment.yml
+   57  vim deployment.yml
+   58  kubectl -f pod.yml
+   59  kubectl delete -f pod.yml
+   60  kubectl apply -f deployment.yml
+   61  vim deployment.yml
+   62  kubectl apply -f deployment.yml
+   63  cat deployment.yml
+   64  vim deployment.yml
+   65  kubectl apply -f deployment.yml
+   66  vim deployment.yml
+   67  kubectl apply -f deployment.yml
+   68  vim deployment.yml
+   69  kubectl apply -f deployment.yml
+   70  cat deployment.yml
+   71  vim deployment.yml
+   72  cat deployment.yml
+   73  kubectl apply -f deployment.yml
+   74  kubectl get deployment -n nginx
+   75  kubectl get pods -n nginx
+   76  kubectl scale deployment/nginx-deployment -n nginx --replicas=5
+   77  kubectl get pods -n nginx
+   78  kubectl scale deployment/nginx-deployment -n nginx --replicas=1
+   79  kubectl scale deployment/nginx-deployment -n nginx --replicas=1000
+   80  kubectl get pods -n nginx
+   81  watch kubectl get pods -n nginx
+   82  kubectl scale deployment/nginx-deployment -n nginx --replicas=1
+   83  watch kubectl get pods -n nginx
+   84  kubectl get pods -n nginx
+   85  watch kubectl get pods -n nginx
+   86  kubectl get pods -n nginx
+   87  kubectl scale deployment/nginx-deployment -n nginx --replicas=10
+   88  watch kubectl get pods -n nginx
+   89  kubectl set image deployment/nginx-deployment -n nginx nginx=nginx:latest
+   90  watch kubectl get pods -n nginx
+   91  kubectl set image deployment/nginx-deployment -n nginx nginx=nginx:1.27.1
+   92  watch kubectl get pods -n nginx
+   93  kubectl set image deployment/nginx-deployment -n nginx nginx=1.11.1
+   94  watch kubectl get pods -n nginx
+   95  kubectl set image deployment/nginx-deployment -n nginx nginx=nginx:1.27.1
+   96  watch kubectl get pods -n nginx
+   97  kubectl set image deployment/nginx-deployment -n nginx nginx=nginx:latest
+   98  watch kubectl get pods -n nginx
+   99  kubectl delete -f deployment.yml
+  100  cp deployment.yml replicaset.yml
+  101  vim replicaset.yml
+  102  kubectl -f apply replicaset.yml
+  103  kubectl apply -f replicaset.yml
+  104  kubectl get replicasets -n nginx
+  105  clear
+  106  cd ..
+  107  vim job.yml
+  108  kubectl apply -f job.yml
+  109  vim job.yml
+  110  kubectl apply -f job.yml
+  111  cat job.yml
+  112  vim job.yml
+  113  kubectl apply -f job.yml
+  114  kubectl get job -n nginx
+  115  tree -L 10
+  116  apt install tree
+  117  sudo apt install tree
+  118  clea
+  119  clear
+  120  sudo apt install cloc
+  121  clear
+  122  cloc .
+  123  clear
+  124  tree -L 10
+  125  clear
+  126  cd
+  127  tree -L 4
+  128  clear
+  129  cd k8s/
+  130  vim persistent-volumes.yml
+  131  ls
+  132  cd django-notes-app/
+  133  cd k8s/
+  134  cat namespace.yml
+  135  vi deployment.yml
+  136  cat namespace.yml
+  137  vi namespace.yml
+  138  cat namespace.yml
+  139  docker images
+  140  ls
+  141  cd k8s
+  142  ls
+  143  tree -L 2
+  144  tree -L 4
+  145  vi persistent-volume.yml
+  146  kubectl apply -f persistent-volume.yml
+  147  vi persistent-volume.yml
+  148  kubectl apply -f persistent-volume.yml
+  149  vi persistent-volume.yml
+  150  kubectl apply -f persistent-volume.yml
+  151  kubectl get pv
+  152  kubectl get ns
+  153  kubectl get pv
+  154  kubectl get pvc
+  155  vi persistent-volume-claim.yml
+  156  kubectl apply -f persistent-volume-claim.yml
+  157  vi persistent-volume-claim.yml
+  158  kubectl apply -f persistent-volume-claim.yml
+  159  vi persistent-volume-claim.yml
+  160  kubectl apply -f persistent-volume-claim.yml
+  161  cat persistent-volume-claim.yml \
+  162  kubectl apply -f persistent-volume-claim.yml
+  163  cat persistent-volume-claim.yml
+  164  vi persistent-volume-claim.yml
+  165  kubectl apply -f persistent-volume-claim.yml
+  166  kubectl get pvc
+  167  kubectl get pv
+  168  ls
+  169  cd
+  170  tree -L 4
+  171  cd k8s/nginx/
+  172  cp deployment.yml /k8s/deployment-pv.yml
+  173  cp deployment.yml k8s/deployment-pv.yml
+  174  cp deployment.yml ../deployment-pv.yml
+  175  cd ..
+  176  ls
+  177  vi deployment-pv.yml
+  178  kubectl apply -f deployment-pv.yml
+  179  watch kubectl get pods -n nginx
+  180  kubectl get nodes -n nginx
+  181  kubectl get pods -n nginx
+  182  clear
+  183  kubectl get pods -n nginx
+  184  kubectl desribe pod/nginx-deployment-5bf687c96d-6frwg -n nginx
+  185  kubectl describe pod/nginx-deployment-5bf687c96d-6frwg -n nginx
+  186  ls
+  187  kubectl pv
+  188  kubectl get pv
+  189  kubectl get pvc
+  190  kubectl delete pv/local-pv
+  191  kubectl delete pvc/local-pvc
+  192  kubectl delete pv/local-pv
+  193  kubectl get pv
+  194  kubectl get pvc
+  195  vi persistent-volume.yml
+  196  vi persistent-volume-claim.yml
+  197  kubectl appply -f persistent-volume.yml
+  198  kubectl apply -f persistent-volume.yml
+  199  kubectl apply -f persistent-volume-claim.yml
+  200  kubectl get pv
+  201  kubectl get pvc
+  202  kubectl apply -f persistent-volume-claim.yml
+  203  kubectl get pvc
+  204  kubectl get pvc -n nginx
+  205  kubectl get pv -n nginx
+  206  kubectl get pods -n nginx
+  207  kubectl describe pod/nginx-deployment-5bf687c96d-6frwg
+  208  kubectl describe pod/nginx-deployment-5bf687c96d-6frwg -n nginx
+  209  ls
+  210  kubectl describe pod/nginx-deployment-5bf687c96d-6frwg -n nginx -o wide
+  211  kubectl get pods -n nginx -o wide
+  212  kubectl get nodes
+  213  docker ps
+  214  docker exec it 3144eb4150b5 bash
+  215  docker exec -it 3144eb4150b5 bash
+  216  ls
+  217  cd nginx/
+  218  vi service.yml
+  219  kubectl apply -f service.yml
+  220  kubectl get service
+  221  kubectl get all -n nginx
+  222  ipa
+  223  ipconfig
+  224  ip config
+  225  sudo apt install freeipa-client
+  226  clear
+  227  ipa
+  228  kubectl port-forward service/nginx-service -n nginx 80:80 --address=0.0.0.0
+  229  kubectl port-forward service/nginx-service -n nginx 81:80 --address=0.0.0.0
+  230  sudo -E kubectl port-forward service/nginx-service -n nginx 80:80 --address=0.0.0.0
+  231  sudo -E kubectl port-forward service/nginx-service -n nginx 82:80 --address=0.0.0.0
+  232  sudo -E kubectl port-forward service/nginx-service -n nginx 81:80 --address=0.0.0.0
+  233  clear
+  234  kubectl get nodes
+  235  kubectl port-forward service/nginx-service -n nginx 81:80 --address=0.0.0.0
+  236  kubectl get svc -n nginx
+  237  sudo -E kubectl port-forward service/nginx-service -n nginx 81:80 --address=0.0.0.0
+  238  kubectl port-forward service/nginx-service -n nginx 8081:80 --address=0.0.0.0
+  239  cat service.yml
+  240  ls
+  241  cat deployment.yml
+  242  kubectl get pods
+  243  kubectl get pods -n nginx
+  244  kubectl apply -f deployment.yml
+  245  kubectl port-forward service/nginx-service -n nginx 8081:80 --address=0.0.0.0
+  246  kubectl get pods -n nginx
+  247  kubectl port-forward service/nginx-service -n nginx 8081:80 --address=0.0.0.0
+  248  cd
+  249  mkdir notes-app
+  250  cd notes-app/
+  251  git clone https://github.com/LondheShubham153/django-notes-app
+  252  ls
+  253  cd django-notes-app/
+  254  cd
+  255  rm -rf notes-app/
+  256  git clone https://github.com/LondheShubham153/django-notes-app
+  257  cd django-notes-app/
+  258  ls
+  259  docker build -t demo-notes-app
+  260  docker build --help
+  261  docker build -t demo-notes-app:latest
+  262  cat Dockerfile
+  263  docker build -t demo-notes-app:latest .
+  264  docker login
+  265  docker ps
+  266  docker images
+  267  docker image tag demo-notes-app:latest akshatsomani/demo-notes-app:latest
+  268  docker images
+  269  docker push akshatsomani/demo-notes-app:latest
+  270  mkdir k8s
+  271  cd k8s/
+  272  vi namespace.yml
+  273  vi deployment.yml
+  274  vi service.yml
+  275  kubectl apply -f namespace.yml
+  276  kubectl apply -f deployment.yml
+  277  vi deployment.yml
+  278  kubectl apply -f deployment.yml
+  279  kubectl apply -f service.yml
+  280  kubectl get services
+  281  kubectl get svc
+  282  kubectl get pods -n notes-app
+  283  docker images
+  284  docker push akshatsomani/demo-notes-app:latest
+  285  kubectl get pods
+  286  kubectl get pods -n notes-app
+  287  kubectl get deployments -n notes-app
+  288  kubectl delete deployment/notes-app-deployment
+  289  kubectl delete notes-app-deployment
+  290  kubectl delete deployment/notes-app-deployment -n notes-app
+  291  kubectl delete service/kuberenetes -n notes-app
+  292  cat service.yml
+  293  kubectl delete service/notes-app-service -n notes-app
+  294  vi deployment.yml
+  295  kubectl apply -f deployment.yml
+  296  kubectl get pods -n notes-app
+  297  watch kubectl get pods -n notes-app
+  298  kubectl apply -f service.yml
+  299  watch kubectl get svc -n notes-app
+  300  kubectl get svc -n notes-app
+  301  kubectl pods svc -n notes-app
+  302  kubectl get pods -n notes-app
+  303  kubectl port-forward service/notes-app-service -n notes-app 8000:8000 --address=0.0.0.0
+  304  cat service.yml
+  305  cat deployment.yml
+  306  cat namespace.yml
+  307  kubectl get pods
+  308  kubectl get pods -n notes-app
+  309  kubectl get svc -n notes-app
+  310  kubectl get deployments -n notes-app
+  311  kubectl port-forward service/notes-app-service -n notes-app 8000:8000 --address=0.0.0.0
+  312  kubectl logs -n notes-app notes-app-deployment-575f7d77bc-nvg5f
+  313  clear
+  314  cd
+  315  tree -L 4
+  316  clear
+  317  mkdir dummy-site
+  318  cd dummy-site/
+  319  vim index.html
+  320  vim Dockerfile
+  321  docker build -t akshatsomani/k8s-demo:v1 .
+  322  docker push akshatsomani/k8s-demo:v1
+  323  vi namespace.yml
+  324  kubectl apply -f namespace.yml
+  325  vi deployment.yml
+  326  kubectl apply -f deployment.yml
+  327  vi service.yml
+  328  kubectl apply -f service.yml
+  329  kubectl get pods -n demo
+  330  kubectl get svc -n demo
+  331  kubectl port-forward svc/demo-service -n demo 8080:80 --address=0.0.0.0
+  332  kubectl port-forward svc/demo-service -n demo 8081:80 --address=0.0.0.0
+  333  kubectl port-forward svc/demo-service -n demo 8082:80 --address=0.0.0.0
+  334  kubectl get namespaces
+  335  kubectl delete -n nginx
+  336  kubectl delete namespace/nginx
+  337  cd
+  338  kubectl delete namespace/notes-app
+  339  kubectl delete namespace/demo
+  340  kubectl get namespaces
+  341  kubectl get pods
+  342  mkdir mysql
+  343  cd mysql/
+  344  ls
+  345  tree -L 4
+  346  tree -L 2
+  347  tree -L 6
+  348  tree -L 10
+  349  tree -L 6
+  350  tree -L 20
+  351  cloc .
+  352  clear
+  353  kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+  354  kubectl -n kube-system edit deployment metrics-server
+  355  kubectl -n kube-system rollout restart deployment metrics-server
+  356  watch kubectl get pods -n kube-system
+  357  kubectl get pods -n kube-system
+  358  kubectl top nodes
+  359  watch kubectl top nodes
+  360  watch kubectl top pod -n nginx
+  361  mkdir apache
+  362  cd apache/
+  363  vi namespace.yml
+  364  kubectl apply -f namespace.yml
+  365  vim deployment.yml
+  366  kubectl apply -f deployment.yml
+  367  vim deployment.yml
+  368  kubectl apply -f deployment.yml
+  369  vim deployment.yml
+  370  kubectl apply -f deployment.yml
+  371  cat deployment.yml
+  372  rm deployment.yml
+  373  vi deployment.yml
+  374  kubectl apply -f deployment.yml
+  375  cat deployment.yml
+  376  kubectl get pods -n apache
+  377  vi service.yml
+  378  kubectl apply -f service.yml
+  379  vi service.yml
+  380  kubectl apply -f service.yml
+  381  vi service.yml
+  382  cat service.yml
+  383  vi service.yml
+  384  kubectl apply -f service.yml
+  385  kubectl get svc -n apache
+  386  kubectl desribe svc/apache-service -n apache
+  387  kubectl desribe svc apache-service -n apache
+  388  kubectl describe svc apache-service -n apache
+  389  kubectl describe svc/apache-service -n apache
+  390  kubectl port-forward svc/apache-service -n apache 8082:80 --address=0.0.0.0
+  391  kubectl port-forward svc/apache-service -n apache 8082:8082 --address=0.0.0.0
+  392  kubectl scale deployment/apache-deployment -n apache --replicas=5
+  393  kubetctl
+  394  kubectl scale deployment/apache-deployment -n apache --replicas=1
+  395  kubectl get pods -n apache
+  396  kubectl port-forward svc/apache-service -n apache 8082:8082 --address=0.0.0.0
+  397  kubectl apply -f hpa.yml
+  398  kubectl apply -f hpa.yml -n apache
+  399  vi hpa.yml
+  400  kubectl apply -f hpa.yml -n apache
+  401  kubectl get hpa -n apache
+  402  kubectl run -it load-generator --image=busybox -n apache -- bash
+  403  kubectl get get pods -n apache
+  404  kubectl get pods -n apache
+  405  kubectl describe load-generator
+  406  kubectl describe pod load-generator  in apache
+  407  kubectl describe pod load-generator  -n apache
+  408  kubectl delete pod load-generator  -n apache
+  409  kubectl run load-generator --image=busybox -n apache
+  410  kubctl get pods -n apache
+  411  kubectl get pods -n apache
+  412  kubectl delete pod load-generator  -n apache
+  413  kubectl run -i --tty load-generator --image=busybox -n apache /bin/sh
+  414  kubectl delete pod load-generator  -n apache
+  415  kubectl run -i --tty load-generator --image=busybox -n apache /bin/sh
+  416  kubectl delete pod load-generator  -n apache
+  417  kubectl run -i --tty load-generator --image=busybox -n apache bin/sh
+  418  cd apache/
+  419  ls
+  420  kubectl port-forward service/apache-service -n apache 8082:8082 --address=0.0.0.0
+  421  cat deployment.yml
+  422  cats
+  423  clear
+  424  cat deployment.yml
+  425  cat service.yml
+  426  kubectl port-forward service/apache-service -n apache 8082:8082 --address=0.0.0.0
+  427  kubectl get endpoints apache-service -n apache
+  428  ls
+  429  cat deployment.yml hpa.yml namespace.yml service.yml
+  430  kubectl get hpa -n apache -w
+  431  cat namespace.yml deployment.yml service.yml hpa.yml
+  432  kubectl get hpa -n apache -w
+  433  kubectl get hpa -n apache -w kubectl get pods -n apache -w
+  434  kubectl get hpa -n apache
+  435  kubectl get pods -n apache
+  436  kubectl get hpa -n apache -w
+  437  kubectl get pods -n apache -w
+  438  kubectl get hpa -n apache -w
+  439  kubectl get deployment metrics-server -n kube-system
+  440  kubectl top nodes
+  441  kubectl top pods -n apache
+  442  kubectl describe hpa apache-hpa -n apache
+  443  kubectl get pods -n apache
+  444  kubectl describe pod -n apache apache-deployment-58c6c864cb-hl2cj
+  445  v
+  446  kubectl get --raw "/apis/metrics.k8s.io/v1beta1/namespaces/apache/pods"
+  447  kubectl delete hpa apache-hpa -n apache
+  448  kubectl apply -f hpa.yml
+  449  kubectl get hpa -n apache -w
+  450  clear
+  451  cd apache/
+  452  kubectl get pods -n apache -w
+  453  kubectl port-forward service/apache-service -n apache 8082:8082 --address=0.0.0.0
+  454  cat deployment.yml service.yml hpa.yml
+  455  ls
+  456  clear
+  457  kubectl port-forward service/apache-service -n apache 8082:80 --address=0.0.0.0
+  458  cat service.yml
+  459  vi service.yml
+  460  kubectl delete -f service.yml
+  461  kubectl apply -f service.yml
+  462  kubectl port-forward service/apache-service -n apache 8082:80 --address=0.0.0.0
+  463  vi service.yml
+  464  kubectl delete -f service.yml
+  465  kubectl apply -f service.yml
+  466  vi service.yml
+  467  kubectl apply -f service.yml
+  468  kubectl get svc -n apache
+  469  kubectl port-forward service/apache-service -n apache 8082:80 --address=0.0.0.0
+  470  kubectl get pods -n apache -w
+  471  kubectl get deployment apache-deployment -n apache
+  472  kubectl rollout restart deployment apache-deployment -n apache
+  473  kubectl get pods -n apache -w
+  474  ls
+  475  https://github.com/kubernetes/autoscaler.git
+  476  git clone https://github.com/kubernetes/autoscaler.git
+  477  ls
+  478  cd autoscaler/
+  479  cd vertical-pod-autoscaler/
+  480  ./hack/vpa-up.sh
+  481  cd..
+  482  cd ..
+  483  cd
+  484  cd apache/
+  485  vi vpa.yml
+  486  get pods -n apache
+  487  kubectl get pods -n apache
+  488  kubectl get hpa -n apache
+  489  kubectl delete -f hpa.yml
+  490  kubectl get hpa -n apache
+  491  kubectl apply -f vpa.yml
+  492  vi vpa.yml
+  493  cat vpa.yml
+  494  vi vpa.yml
+  495  kubectl apply -f vpa.yml
+  496  kubectl get vpa -n apache
+  497  watch kubectl get vpa -n apache
+  498  kubectl port-forward service/apache-service -napache 8082:80 --address=0.0.0.0
+  499  color 2
+  500  mcolor 2
+  501  apt install mblaze
+  502  sudo apt install mblaze
+  503  color 2
+  504  mcolor 3
+  505  mcolor 7
+  506  mcolor 1
+  507  mcolor 1a
+  508  clear
+  509  cd apache
+  510  clear
+  511  kubectl delete -f .
+  512  s
+  513  ls
+  514  kubectl auth whoami
+  515  kubectl auth can-i
+  516  kubectl auth can i
+  517  kubectl auth can -i
+  518  kubectl auth can-i get pods
+  519  kubectl auth can-i get nodes
+  520  kubectl apply -f namespace.yml
+  521  kubectl auth can-i get pods -n apache
+  522  kubectl apply -f deployment.yml
+  523  kubectl auth can-i get deployment -n apache
+  524  kubectl auth can-i delete deployment -n apache
+  525  vi role.yml
+  526  kubectl apply -f role.yml
+  527  kubectl get role -n apache
+  528  vi service-account.yml
+  529  kubectl apply -f service
+  530  kubectl apply -f service-account.yml
+  531  kubectl get serviceaccount -n apache
+  532  kubectl auth can-i get pods -n apache
+  533  kubectl auth can-i get pods -n apache --as=apache-user
+  534  vi role-binding.yml
+  535  kubectl apply -f role-binding.yml
+  536  vi role-binding.yml
+  537  kubectl apply -f role-binding.yml
+  538  kubectl get rolebinding -n apache
+  539  kubectl auth can-i get pods -n apache --as=apache-user
+  540  vi role.yml
+  541  kubectl apply -f role.yml
+  542  kubectl auth can-i get pods -n apache --as=apache-user
+  543  kubectl auth can-i get deployment -n apache --as=apache-user
+  544  vi role.yml
+  545  kubectl apply -f role.yml
+  546  kubectl auth can-i get pods -n apache --as=apache-user
+  547  kubectl auth can-i get deployment -n apache --as=apache-user
+  548  kubectl auth can-i get pods -n apache --as=apache-user
+  549  kubectl auth can-i get deployment -n apache --as=apache-user
+  550  history
